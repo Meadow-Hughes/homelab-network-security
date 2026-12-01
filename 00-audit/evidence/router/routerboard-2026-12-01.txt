@@ -1,0 +1,13 @@
+# /system routerboard print
+# Date: 2026-12-01
+
+       routerboard: yes             
+        board-name: hAP ac^2        
+             model: RBD52G-5HacD2HnD
+          revision: r3              
+     serial-number: HM70BF4K2SA     
+     firmware-type: ipq4000L        
+  factory-firmware: 7.19.6          
+  current-firmware: 7.19.6          
+  upgrade-firmware: 7.19.6          
+

@@ -1,0 +1,15 @@
+# /ip dhcp-server print detail
+# Date: 2026-12-01
+
+Flags: D - dynamic; X - disabled, I - invalid 
+ 0    name="defconf" interface=bridge lease-time=30m address-pool=default-dhcp 
+      use-radius=no use-reconfigure=no lease-script="" address-lists="" 
+
+ 1    name="dhcp-vlan10" interface=vlan10-trusted lease-time=30m 
+      address-pool=pool-vlan10 use-radius=no use-reconfigure=no 
+      lease-script="" address-lists="" 
+
+ 2    name="dhcp-vlan20" interface=vlan20-lab lease-time=30m 
+      address-pool=pool-vlan20 use-radius=no use-reconfigure=no 
+      lease-script="" address-lists="" 
+

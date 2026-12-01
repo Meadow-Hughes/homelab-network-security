@@ -1,0 +1,15 @@
+# /ip dhcp-server lease print
+# Date: 2026-12-01
+
+Flags: D - DYNAMIC
+Columns: ADDRESS, MAC-ADDRESS, HOST-NAME, SERVER, STATUS
+#   ADDRESS         MAC-ADDRESS        HOST-NAME     SERVER       STATUS 
+0   192.168.10.253  xx:xx:xx:xx:xx:xx  lenovopve     dhcp-vlan10  waiting
+1   192.168.10.100  xx:xx:xx:xx:xx:xx  pihole        dhcp-vlan10  waiting
+2 D 192.168.10.254  xx:xx:xx:xx:xx:xx  TL-SG105E     dhcp-vlan10  bound  
+3   192.168.10.98   xx:xx:xx:xx:xx:xx  docker-host   dhcp-vlan10  bound  
+4   192.168.10.102  xx:xx:xx:xx:xx:xx  suricata      dhcp-vlan10  bound  
+5 D 192.168.88.247  xx:xx:xx:xx:xx:xx  iPhone        defconf      bound  
+6 D 192.168.88.244  xx:xx:xx:xx:xx:xx  Laptop-1	     defconf      bound  
+7 D 192.168.88.250  xx:xx:xx:xx:xx:xx  Laptop-2      defconf      bound  
+

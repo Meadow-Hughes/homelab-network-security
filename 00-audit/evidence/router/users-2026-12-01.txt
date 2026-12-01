@@ -1,0 +1,8 @@
+# /user print
+# Date: 2026-12-01
+
+Columns: NAME, GROUP, LAST-LOGGED-IN, INACTIVITY-POLICY
+# NAME   GROUP  LAST-LOGGED-IN       INACTIVITY-POLICY
+;;; system default user
+0 admin  full   2026-12-01 17:42:40  none             
+

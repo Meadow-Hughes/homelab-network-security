@@ -1,0 +1,21 @@
+# /system resource print
+# Date: 2026-12-01
+
+                   uptime: 3w3d20h24m56s      
+                  version: 7.19.6 (stable)    
+               build-time: 2025-09-12 09:02:42
+         factory-software: 6.49.19            
+              free-memory: 46.4MiB            
+             total-memory: 128.0MiB           
+                      cpu: ARM                
+                cpu-count: 4                  
+            cpu-frequency: 672MHz             
+                 cpu-load: 1%                 
+           free-hdd-space: 1240.0KiB          
+          total-hdd-space: 16.0MiB            
+  write-sect-since-reboot: 82720              
+         write-sect-total: 83096              
+        architecture-name: arm                
+               board-name: hAP ac^2           
+                 platform: MikroTik           
+

@@ -1,0 +1,57 @@
+# /interface print detail
+# Date: 2026-12-01
+
+Flags: D - dynamic; X - disabled; I - inactive, R - running; S - slave; 
+P - passthrough 
+ 0       name="ether1" default-name="ether1" type="ether" mtu=1500 
+         actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 
+         mac-address=xx:xx:xx:xx:xx:xx link-downs=0 
+
+ 1    S  name="ether2" default-name="ether2" type="ether" mtu=1500 
+         actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 
+         mac-address=xx:xx:xx:xx:xx:xx 
+         last-link-down-time=2026-12-01 11:20:27 
+         last-link-up-time=2026-12-01 11:15:55 link-downs=1 
+
+ 2   R   name="ether3" default-name="ether3" type="ether" mtu=1500 
+         actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 
+         mac-address=xx:xx:xx:xx:xx:xx last-link-up-time=2026-11-06 21:19:48 
+         link-downs=0 
+
+ 3    S  name="ether4" default-name="ether4" type="ether" mtu=1500 
+         actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 
+         mac-address=xx:xx:xx:xx:xx:xx 
+         last-link-down-time=2026-12-01 11:22:02 
+         last-link-up-time=2026-12-01 11:20:29 link-downs=1 
+
+ 4    S  name="ether5" default-name="ether5" type="ether" mtu=1500 
+         actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 
+         mac-address=xx:xx:xx:xx:xx:xx link-downs=0 
+
+ 5   R   name="wlan1" default-name="wlan1" type="wlan" mtu=1500 actual-mtu=1500 
+         l2mtu=1600 max-l2mtu=2290 mac-address=xx:xx:xx:xx:xx:xx 
+         last-link-down-time=2026-12-01 10:11:27 
+         last-link-up-time=2026-12-01 10:11:31 link-downs=35 
+
+ 6   RS  name="wlan2" default-name="wlan2" type="wlan" mtu=1500 actual-mtu=1500 
+         l2mtu=1600 max-l2mtu=2290 mac-address=xx:xx:xx:xx:xx:xx 
+         last-link-down-time=2026-11-30 15:55:49 
+         last-link-up-time=2026-11-30 16:17:03 link-downs=15 
+
+ 7   R   ;;; defconf
+         name="bridge" type="bridge" mtu=auto actual-mtu=1500 l2mtu=1598 
+         mac-address=xx:xx:xx:xx:xx:xx last-link-up-time=2026-11-06 21:19:38 
+         link-downs=0 
+
+ 8   R   name="lo" type="loopback" mtu=65536 actual-mtu=65536 
+         mac-address=xx:xx:xx:xx:xx:xx last-link-up-time=2026-11-06 21:19:38 
+         link-downs=0 
+
+ 9   R   name="vlan10-trusted" type="vlan" mtu=1500 actual-mtu=1500 l2mtu=1594 
+         mac-address=xx:xx:xx:xx:xx:xx last-link-up-time=2026-11-06 21:19:48 
+         link-downs=0 
+
+10   R   name="vlan20-lab" type="vlan" mtu=1500 actual-mtu=1500 l2mtu=1594 
+         mac-address=xx:xx:xx:xx:xx:xx last-link-up-time=2026-11-06 21:19:48 
+         link-downs=0 
+

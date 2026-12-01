@@ -1,0 +1,7 @@
+# /ip upnp print
+# Date: 2026-12-01
+
+                           enabled: no 
+  allow-disable-external-interface: no 
+                   show-dummy-rule: yes
+

@@ -1,0 +1,14 @@
+# /ip firewall nat print detail
+# Date: 2026-12-01
+
+Flags: X - disabled, I - invalid; D - dynamic 
+ 0    ;;; defconf: masquerade
+      chain=srcnat action=masquerade out-interface-list=WAN 
+      ipsec-policy=out,none 
+
+ 1 I  ;;; in/out-interface matcher not possible when interface (wlan2) is slave -
+ use master instead (bridge)
+      chain=srcnat action=masquerade out-interface=wlan2 
+
+ 2    chain=srcnat action=masquerade out-interface=wlan1 
+

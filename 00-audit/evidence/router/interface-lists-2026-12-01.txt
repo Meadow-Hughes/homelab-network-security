@@ -1,0 +1,13 @@
+# /interface list member print
+# Date: 2026-12-01
+
+Columns: LIST, INTERFACE
+# LIST  INTERFACE     
+;;; defconf
+0 LAN   bridge        
+;;; defconf
+1 WAN   ether1        
+2 WAN   wlan1         
+3 LAN   vlan10-trusted
+4 LAN   vlan20-lab    
+

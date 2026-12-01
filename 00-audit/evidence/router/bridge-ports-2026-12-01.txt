@@ -1,0 +1,42 @@
+# /interface bridge port print detail
+# Date: 2026-12-01
+
+Flags: X - disabled, I - inactive; D - dynamic; H - hw-offload 
+ 0 I H ;;; defconf
+       interface=ether2 bridge=bridge priority=0x80 edge=auto 
+       point-to-point=auto learn=auto horizon=none hw=yes auto-isolate=no 
+       restricted-role=no restricted-tcn=no pvid=1 frame-types=admit-all 
+       ingress-filtering=yes unknown-unicast-flood=yes 
+       unknown-multicast-flood=yes broadcast-flood=yes tag-stacking=no 
+       bpdu-guard=no trusted=no mvrp-registrar-state=normal 
+       mvrp-applicant-state=normal-participant 
+       multicast-router=temporary-query fast-leave=no 
+
+ 1 I H ;;; defconf
+       interface=ether4 bridge=bridge priority=0x80 edge=auto 
+       point-to-point=auto learn=auto horizon=none hw=yes auto-isolate=no 
+       restricted-role=no restricted-tcn=no pvid=1 frame-types=admit-all 
+       ingress-filtering=yes unknown-unicast-flood=yes 
+       unknown-multicast-flood=yes broadcast-flood=yes tag-stacking=no 
+       bpdu-guard=no trusted=no mvrp-registrar-state=normal 
+       mvrp-applicant-state=normal-participant 
+       multicast-router=temporary-query fast-leave=no 
+
+ 2     interface=wlan2 bridge=bridge priority=0x80 edge=auto 
+       point-to-point=auto learn=auto horizon=none auto-isolate=no 
+       restricted-role=no restricted-tcn=no pvid=1 frame-types=admit-all 
+       ingress-filtering=yes unknown-unicast-flood=yes 
+       unknown-multicast-flood=yes broadcast-flood=yes tag-stacking=no 
+       bpdu-guard=no trusted=no mvrp-registrar-state=normal 
+       mvrp-applicant-state=normal-participant 
+       multicast-router=temporary-query fast-leave=no 
+
+ 3 I H interface=ether5 bridge=bridge priority=0x80 edge=auto 
+       point-to-point=auto learn=auto horizon=none hw=yes auto-isolate=no 
+       restricted-role=no restricted-tcn=no pvid=1 frame-types=admit-all 
+       ingress-filtering=yes unknown-unicast-flood=yes 
+       unknown-multicast-flood=yes broadcast-flood=yes tag-stacking=no 
+       bpdu-guard=no trusted=no mvrp-registrar-state=normal 
+       mvrp-applicant-state=normal-participant 
+       multicast-router=temporary-query fast-leave=no 
+

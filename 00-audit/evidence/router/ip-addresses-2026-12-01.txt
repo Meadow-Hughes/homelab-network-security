@@ -1,0 +1,17 @@
+# /ip address print detail
+# Date: 2026-12-01
+
+Flags: X - disabled, I - invalid; D - dynamic; S - slave 
+ 0     ;;; defconf
+       address=192.168.88.1/24 network=192.168.88.0 interface=bridge 
+       actual-interface=bridge 
+
+ 1     address=192.168.10.1/24 network=192.168.10.0 interface=vlan10-trusted 
+       actual-interface=vlan10-trusted 
+
+ 2     address=192.168.30.1/24 network=192.168.30.0 interface=vlan20-lab 
+       actual-interface=vlan20-lab 
+
+ 3  D  address=192.168.20.4/24 network=192.168.20.0 interface=wlan1 
+       actual-interface=wlan1 
+
