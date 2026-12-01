@@ -1,0 +1,14 @@
+# secrets and raw material
+*.backup
+.env
+.env.*
+*.pem
+*.key
+id_*
+00-audit/evidence/raw/
+notes/
+
+# packet captures (commit only deliberately sanitised ones)
+*.pcap
+*.pcapng
+!04-packet-analysis/pcaps/*.sanitised.pcap
