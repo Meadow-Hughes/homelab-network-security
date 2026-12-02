@@ -1,0 +1,46 @@
+# /interface ethernet print stats without-paging where name=ether3
+# Date: 2026-12-02
+
+                    name:      ether3
+          driver-rx-byte: 265 287 928
+        driver-rx-packet:   2 540 096
+          driver-tx-byte: 277 776 285
+        driver-tx-packet:     932 147
+                rx-bytes: 275 446 720
+            rx-too-short:           0
+                   rx-64:   2 268 696
+               rx-65-127:     176 309
+              rx-128-255:       3 774
+              rx-256-511:      10 038
+             rx-512-1023:       5 922
+            rx-1024-1518:      36 031
+             rx-1519-max:      39 322
+             rx-too-long:           0
+            rx-broadcast:   2 270 032
+                rx-pause:           0
+            rx-multicast:       4 145
+            rx-fcs-error:           0
+          rx-align-error:           0
+             rx-fragment:           0
+             rx-overflow:           0
+                tx-bytes: 281 515 239
+                   tx-64:     198 111
+               tx-65-127:     142 660
+              tx-128-255:     454 301
+              tx-256-511:      15 792
+             tx-512-1023:       9 009
+            tx-1024-1518:      95 655
+             tx-1519-max:      16 614
+             tx-too-long:           0
+            tx-broadcast:     263 169
+                tx-pause:           0
+            tx-multicast:     297 778
+             tx-underrun:           0
+            tx-collision:           0
+  tx-excessive-collision:           0
+   tx-multiple-collision:           0
+     tx-single-collision:           0
+   tx-excessive-deferred:           0
+             tx-deferred:           0
+       tx-late-collision:           0
+
