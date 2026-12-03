@@ -28,7 +28,7 @@ The lab incorporates open-source monitoring and security tools, including NetAle
 | `templates/` | Reusable templates for reports and technical write-ups |
 
 ## Status
-Audit in progress (started December 2026).
+Audit complete, remediation not started. Diagrams of the current state are in 00-audit/diagrams/
 - [x] Core lab infrastructure operational
 - [x] Audit of router, switch, Proxmox and services
 - [ ] Network diagrams
