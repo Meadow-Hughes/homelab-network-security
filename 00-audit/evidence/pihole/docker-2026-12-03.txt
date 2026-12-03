@@ -1,0 +1,4 @@
+# command -v docker >/dev/null || { echo "no docker"; exit 0; }; docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Ports}}\t{{.Status}}"; echo; docker network ls; echo; docker volume ls; echo; docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"; echo; docker inspect -f "{{.Name}} restart={{.HostConfig.RestartPolicy.Name}} net={{.HostConfig.NetworkMode}} privileged={{.HostConfig.Privileged}} capadd={{.HostConfig.CapAdd}}" $(docker ps -q)
+# Date: 2026-12-03
+
+no docker

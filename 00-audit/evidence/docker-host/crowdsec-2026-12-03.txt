@@ -1,0 +1,8 @@
+# command -v docker >/dev/null || exit 0; for c in $(docker ps --format "{{.Names}}" | grep -i crowdsec); do echo "== $c"; docker exec $c cscli bouncers list; docker exec $c cscli machines list; docker exec $c cscli collections list; docker exec $c cscli allowlists list; done
+# Date: 2026-12-03
+
+== crowdsec-dashboard
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH

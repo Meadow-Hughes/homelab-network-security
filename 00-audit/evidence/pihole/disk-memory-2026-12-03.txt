@@ -1,0 +1,14 @@
+# df -h; echo; free -h
+# Date: 2026-12-03
+
+Filesystem                        Size  Used Avail Use% Mounted on
+/dev/mapper/pve-vm--100--disk--0  2.9G  919M  1.9G  34% /
+none                              492K  4.0K  488K   1% /dev
+udev                              6.8G     0  6.8G   0% /dev/tty
+tmpfs                             7.8G  3.3M  7.8G   1% /dev/shm
+tmpfs                             3.1G   88K  3.1G   1% /run
+tmpfs                             5.0M     0  5.0M   0% /run/lock
+
+               total        used        free      shared  buff/cache   available
+Mem:           512Mi        32Mi       301Mi       3.3Mi       180Mi       479Mi
+Swap:          512Mi        16Ki       511Mi

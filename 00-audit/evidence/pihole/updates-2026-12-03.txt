@@ -1,0 +1,5 @@
+# apt list --upgradable 2>/dev/null | head -40; echo; dpkg -l | grep -E "unattended-upgrades|fail2ban|crowdsec|ufw"
+# Date: 2026-12-03
+
+Listing...
+

@@ -1,0 +1,16 @@
+# apt list --upgradable 2>/dev/null | head -40; echo; dpkg -l | grep -E "unattended-upgrades|fail2ban|crowdsec|ufw"
+# Date: 2026-12-03
+
+Listing...
+docker-ce-cli/trixie 5:29.8.2-1~debian.13~trixie amd64 [upgradable from: 5:29.8.1-1~debian.13~trixie]
+docker-ce-rootless-extras/trixie 5:29.8.2-1~debian.13~trixie amd64 [upgradable from: 5:29.8.1-1~debian.13~trixie]
+docker-ce/trixie 5:29.8.2-1~debian.13~trixie amd64 [upgradable from: 5:29.8.1-1~debian.13~trixie]
+docker-compose-plugin/trixie 5.6.0-1~debian.13~trixie amd64 [upgradable from: 5.5.1-1~debian.13~trixie]
+libpcre2-8-0/stable-security 10.46-1~deb13u3 amd64 [upgradable from: 10.46-1~deb13u2]
+libpng16-16t64/stable-security 1.6.48-1+deb13u6 amd64 [upgradable from: 1.6.48-1+deb13u5]
+libssl3t64/stable-security 3.5.7-1~deb13u3 amd64 [upgradable from: 3.5.7-1~deb13u2]
+linux-image-amd64/stable-security 6.12.111-1 amd64 [upgradable from: 6.12.107-1]
+openssl-provider-legacy/stable-security 3.5.7-1~deb13u3 amd64 [upgradable from: 3.5.7-1~deb13u2]
+openssl/stable-security 3.5.7-1~deb13u3 amd64 [upgradable from: 3.5.7-1~deb13u2]
+
+ii  crowdsec-firewall-bouncer-iptables 0.0.36                               amd64        Firewall bouncer for Crowdsec (iptables+ipset)

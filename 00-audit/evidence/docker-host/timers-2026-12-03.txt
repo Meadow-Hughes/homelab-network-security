@@ -1,0 +1,17 @@
+# systemctl list-timers --no-pager; echo; ls /etc/cron.d
+# Date: 2026-12-03
+
+NEXT                             LEFT LAST                               PASSED UNIT                         ACTIVATES
+Thu 2026-12-03 21:36:03 NZDT 5h 38min Wed 2026-12-02 21:36:03 NZDT      18h ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Fri 2026-12-04 00:00:00 NZDT       8h Thu 2026-12-03 00:00:02 NZDT      15h ago dpkg-db-backup.timer         dpkg-db-backup.service
+Fri 2026-12-04 00:18:03 NZDT       8h Thu 2026-12-03 00:47:58 NZDT      15h ago logrotate.timer              logrotate.service
+Fri 2026-12-04 03:48:50 NZDT      11h Thu 2026-12-03 12:14:22 NZDT 3h 43min ago apt-daily.timer              apt-daily.service
+Fri 2026-12-04 06:14:43 NZDT      14h Thu 2026-12-03 06:34:06 NZDT       9h ago apt-daily-upgrade.timer      apt-daily-upgrade.service
+Fri 2026-12-04 07:42:00 NZDT      15h Thu 2026-12-03 01:21:46 NZDT      14h ago man-db.timer                 man-db.service
+Sun 2026-12-06 03:10:35 NZDT   2 days Sun 2026-11-29 03:10:49 NZDT   4 days ago e2scrub_all.timer            e2scrub_all.service
+Mon 2026-12-07 00:12:50 NZDT   3 days Mon 2026-11-30 00:00:20 NZDT   3 days ago fstrim.timer                 fstrim.service
+
+8 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+e2scrub_all

@@ -1,0 +1,15 @@
+# ss -tulpn
+# Date: 2026-12-03
+
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                               
+udp   UNCONN 0      0            0.0.0.0:53        0.0.0.0:*    users:(("pihole-FTL",pid=294,fd=21))                 
+udp   UNCONN 0      0               [::]:53           [::]:*    users:(("pihole-FTL",pid=294,fd=23))                 
+tcp   LISTEN 0      100        127.0.0.1:25        0.0.0.0:*    users:(("master",pid=444,fd=13))                     
+tcp   LISTEN 0      32           0.0.0.0:53        0.0.0.0:*    users:(("pihole-FTL",pid=294,fd=22))                 
+tcp   LISTEN 0      200          0.0.0.0:80        0.0.0.0:*    users:(("pihole-FTL",pid=294,fd=36))                 
+tcp   LISTEN 0      200          0.0.0.0:443       0.0.0.0:*    users:(("pihole-FTL",pid=294,fd=37))                 
+tcp   LISTEN 0      32              [::]:53           [::]:*    users:(("pihole-FTL",pid=294,fd=24))                 
+tcp   LISTEN 0      4096               *:22              *:*    users:(("sshd",pid=293,fd=3),("systemd",pid=1,fd=38))
+tcp   LISTEN 0      200             [::]:80           [::]:*    users:(("pihole-FTL",pid=294,fd=38))                 
+tcp   LISTEN 0      200             [::]:443          [::]:*    users:(("pihole-FTL",pid=294,fd=39))                 
+tcp   LISTEN 0      100            [::1]:25           [::]:*    users:(("master",pid=444,fd=14))                     

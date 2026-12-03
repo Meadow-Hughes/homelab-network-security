@@ -1,0 +1,19 @@
+# command -v pihole >/dev/null || { echo "no pihole"; exit 0; }; pihole -v; pihole status; for k in dns.upstreams dns.listeningMode dns.interface dns.dnssec webserver.port database.maxDBdays; do echo "$k = $(pihole-FTL --config $k)"; done
+# Date: 2026-12-03
+
+Core version is v6.4.3 (Latest: N/A)
+Web version is v6.6 (Latest: N/A)
+FTL version is v6.7.1 (Latest: N/A)
+  [✓] FTL is listening on port 53
+     [✓] UDP (IPv4)
+     [✓] TCP (IPv4)
+     [✓] UDP (IPv6)
+     [✓] TCP (IPv6)
+
+  [✓] Pi-hole blocking is enabled
+dns.upstreams = [ 1.1.1.1, 1.0.0.1 ]
+dns.listeningMode = ALL
+dns.interface = eth0
+dns.dnssec = false
+webserver.port = 80o,443os,[::]:80o,[::]:443os
+database.maxDBdays = 91

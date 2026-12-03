@@ -1,0 +1,7 @@
+# sshd -T | grep -Ei "permitrootlogin|passwordauthentication|pubkeyauthentication|^port "
+# Date: 2026-12-03
+
+port 22
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication yes

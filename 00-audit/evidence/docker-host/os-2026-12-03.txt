@@ -1,0 +1,25 @@
+# hostnamectl; echo; head -4 /etc/os-release; echo; uptime
+# Date: 2026-12-03
+
+ Static hostname: docker-host
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 8c229fbc57e64038be82d3d92f217cef
+         Boot ID: 0c9ea0a31ec745e5873a568b6b767634
+    Product UUID: 3359e815-3c23-4b7a-956c-c81c6d8a93a3
+  Virtualization: kvm
+Operating System: Debian GNU/Linux 13 (trixie)
+          Kernel: Linux 6.12.107+deb13-amd64
+    Architecture: x86-64
+ Hardware Vendor: QEMU
+  Hardware Model: Standard PC _i440FX + PIIX, 1996_
+Firmware Version: rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org
+   Firmware Date: Tue 2014-04-01
+    Firmware Age: 12y 8month 2d
+
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+
+ 15:57:30 up 26 days, 18:37,  2 users,  load average: 0.00, 0.00, 0.00

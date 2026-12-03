@@ -1,0 +1,19 @@
+# hostnamectl; echo; head -4 /etc/os-release; echo; uptime
+# Date: 2026-12-03
+
+ Static hostname: pihole
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 89a7402c311542deaf77c9bc8cb48086
+         Boot ID: ba38d64bd9cd425e86d5cee41c417b4c
+  Virtualization: lxc
+Operating System: Debian GNU/Linux 12 (bookworm)
+          Kernel: Linux 7.0.14-20-pve
+    Architecture: x86-64
+
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+
+ 03:09:37 up 26 days, 18:49,  1 user,  load average: 0.02, 0.09, 0.08

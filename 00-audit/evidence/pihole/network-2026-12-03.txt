@@ -1,0 +1,9 @@
+# ip -br address; echo; ip route; echo; cat /etc/resolv.conf
+# Date: 2026-12-03
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if12        UP             fe80::be24:11ff:fe0b:f23/64 
+
+
+nameserver 192.168.10.100
+nameserver 1.1.1.1

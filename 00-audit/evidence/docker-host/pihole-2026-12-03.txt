@@ -1,0 +1,4 @@
+# command -v pihole >/dev/null || { echo "no pihole"; exit 0; }; pihole -v; pihole status; for k in dns.upstreams dns.listeningMode dns.interface dns.dnssec webserver.port database.maxDBdays; do echo "$k = $(pihole-FTL --config $k)"; done
+# Date: 2026-12-03
+
+no pihole

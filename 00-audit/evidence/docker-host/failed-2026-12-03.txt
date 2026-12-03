@@ -1,0 +1,6 @@
+# systemctl --failed --no-pager
+# Date: 2026-12-03
+
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
