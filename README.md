@@ -30,7 +30,7 @@ The lab incorporates open-source monitoring and security tools, including NetAle
 ## Status
 Audit in progress (started December 2026).
 - [x] Core lab infrastructure operational
-- [ ] Audit of router, switch, Proxmox and services
+- [x] Audit of router, switch, Proxmox and services
 - [ ] Network diagrams
 - [ ] Lab VLAN isolation and firewall rules, with verification tests
 - [ ] Local Suricata rules and test cases
