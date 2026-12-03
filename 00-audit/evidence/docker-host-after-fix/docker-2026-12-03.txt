@@ -1,0 +1,31 @@
+# command -v docker >/dev/null || { echo "no docker"; exit 0; }; docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Ports}}\t{{.Status}}"; echo; docker network ls; echo; docker volume ls; echo; docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"; echo; docker inspect -f "{{.Name}} restart={{.HostConfig.RestartPolicy.Name}} net={{.HostConfig.NetworkMode}} privileged={{.HostConfig.Privileged}} capadd={{.HostConfig.CapAdd}}" $(docker ps -q)
+# Date: 2026-12-03
+
+NAMES                IMAGE                                                  PORTS                                         STATUS
+crowdsec-dashboard   ghcr.io/ollioddi/crowdsec-local-dashboard:0.6.0-beta   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   Up 3 weeks (healthy)
+crowdsec             crowdsecurity/crowdsec:latest                          0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   Up 9 minutes
+netalertx            jokobsk/netalertx:latest                                                                             Up 9 minutes (healthy)
+
+NETWORK ID     NAME                               DRIVER    SCOPE
+7ddc41713a54   bridge                             bridge    local
+3f93ff90c516   crowdsec-local-dashboard_default   bridge    local
+fff99108cda6   host                               host      local
+a14d66fdca00   none                               null      local
+
+DRIVER    VOLUME NAME
+local     crowdsec-config
+local     crowdsec-data
+local     crowdsec-local-dashboard_db
+local     netalertx-config
+local     netalertx-data
+local     netalertx-db
+
+REPOSITORY                                  TAG          SIZE
+jokobsk/netalertx                           latest       462MB
+ghcr.io/ollioddi/crowdsec-local-dashboard   0.6.0-beta   905MB
+crowdsecurity/crowdsec                      latest       610MB
+hello-world                                 latest       25.9kB
+
+/crowdsec-dashboard restart=unless-stopped net=crowdsec-local-dashboard_default privileged=false capadd=[]
+/crowdsec restart=unless-stopped net=bridge privileged=false capadd=[]
+/netalertx restart=unless-stopped net=host privileged=false capadd=[CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW]

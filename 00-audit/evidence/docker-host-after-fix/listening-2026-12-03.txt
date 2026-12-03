@@ -1,0 +1,14 @@
+# ss -tulpn
+# Date: 2026-12-03
+
+Netid State  Recv-Q Send-Q                     Local Address:Port  Peer Address:PortProcess                                                                                  
+udp   UNCONN 0      0                          192.168.10.98:68         0.0.0.0:*    users:(("dhcpcd",pid=1191,fd=3))                                                        
+udp   UNCONN 0      0      [fe80::e6f9:4ba9:a4fb:519e]%ens18:546           [::]:*    users:(("dhcpcd",pid=1015,fd=3))                                                        
+tcp   LISTEN 0      4096                             0.0.0.0:3000       0.0.0.0:*    users:(("docker-proxy",pid=1084,fd=8))                                                  
+tcp   LISTEN 0      128                              0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=657,fd=6))                                                           
+tcp   LISTEN 0      128                              0.0.0.0:20212      0.0.0.0:*    users:(("python3",pid=2835935,fd=7))                                                    
+tcp   LISTEN 0      511                              0.0.0.0:20211      0.0.0.0:*    users:(("nginx",pid=2835976,fd=6),("nginx",pid=2835975,fd=6),("nginx",pid=2835969,fd=6))
+tcp   LISTEN 0      4096                             0.0.0.0:8080       0.0.0.0:*    users:(("docker-proxy",pid=2835624,fd=8))                                               
+tcp   LISTEN 0      4096                                [::]:3000          [::]:*    users:(("docker-proxy",pid=1089,fd=8))                                                  
+tcp   LISTEN 0      128                                 [::]:22            [::]:*    users:(("sshd",pid=657,fd=7))                                                           
+tcp   LISTEN 0      4096                                [::]:8080          [::]:*    users:(("docker-proxy",pid=2835630,fd=8))                                               

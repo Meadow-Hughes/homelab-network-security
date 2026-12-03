@@ -1,0 +1,21 @@
+# df -h; echo; free -h
+# Date: 2026-12-03
+
+Filesystem      Size  Used Avail Use% Mounted on
+udev            1.5G     0  1.5G   0% /dev
+tmpfs           296M  780K  295M   1% /run
+/dev/sda1        19G  4.9G   13G  28% /
+tmpfs           1.5G     0  1.5G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           1.5G   68K  1.5G   1% /tmp
+overlay          19G  4.9G   13G  28% /var/lib/docker/rootfs/overlayfs/789cd13bab5f8c0898ab97100b69a682cc4b501a8df6654f416602ccb22c593a
+tmpfs           1.0M     0  1.0M   0% /run/credentials/EMAIL
+tmpfs           296M  8.0K  296M   1% /run/user/0
+overlay          19G  4.9G   13G  28% /var/lib/docker/rootfs/overlayfs/f117e536b7e2f4ced6bfdbddf97c18f1f60a1b42e22f28678a9c31e7383c863c
+overlay          19G  4.9G   13G  28% /var/lib/docker/rootfs/overlayfs/3f1513126238b07e768abcf271a2e42c71efc1ad503641c05bea8b997afc88e6
+tmpfs           296M  8.0K  296M   1% /run/user/1000
+
+               total        used        free      shared  buff/cache   available
+Mem:           2.9Gi       888Mi       707Mi       896Ki       1.5Gi       2.0Gi
+Swap:          1.1Gi          0B       1.1Gi

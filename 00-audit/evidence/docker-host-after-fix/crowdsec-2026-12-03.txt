@@ -1,0 +1,34 @@
+# command -v docker >/dev/null || exit 0; for c in $(docker ps --format "{{.Names}}" | grep -i crowdsec); do echo "== $c"; docker exec $c cscli bouncers list; docker exec $c cscli machines list; docker exec $c cscli collections list; docker exec $c cscli allowlists list; done
+# Date: 2026-12-03
+
+== crowdsec-dashboard
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH
+OCI runtime exec failed: exec failed: unable to start container process: exec: "cscli": executable file not found in $PATH
+== crowdsec
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Name                IP Address  Valid  Last API pull         Type                       Version                                                                  Auth Type 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ firewall-bouncer    172.17.0.1  ✔️      2026-12-03T03:43:27Z  crowdsec-firewall-bouncer  v0.0.36-debian-pragmatic-amd64-4c315193cd4f19e3937cdee2f15183ec4d602f56  api-key   
+ crowdsec-dashboard  172.17.0.1  ✔️      2026-12-03T03:43:20Z  crowdsec-dashboard         0.1.0                                                                    api-key   
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------
+ Name       IP Address  Last Update           Status  Version                 OS                      Auth Type  Last Heartbeat 
+--------------------------------------------------------------------------------------------------------------------------------
+ localhost  127.0.0.1   2026-12-03T03:42:44Z  ✔️       v1.8.1-909b5157-docker  alpine (docker)/3.24.1  password   46s            
+--------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------
+ COLLECTIONS                                                                                                    
+----------------------------------------------------------------------------------------------------------------
+ Name                                 📦 Status   Version  Local Path                                           
+----------------------------------------------------------------------------------------------------------------
+ crowdsecurity/linux                  ✔️  enabled  0.4      /etc/crowdsec/collections/linux.yaml                 
+ crowdsecurity/sshd                   ✔️  enabled  0.9      /etc/crowdsec/collections/sshd.yaml                  
+ crowdsecurity/whitelist-good-actors  ✔️  enabled  0.4      /etc/crowdsec/collections/whitelist-good-actors.yaml 
+----------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+ Name        Description             Created at                Updated at                Managed by Console  Size 
+------------------------------------------------------------------------------------------------------------------
+ my-devices  My own trusted devices  2026-10-04T05:45:12.164Z  2026-12-03T03:39:17.047Z  no                     1 
+------------------------------------------------------------------------------------------------------------------

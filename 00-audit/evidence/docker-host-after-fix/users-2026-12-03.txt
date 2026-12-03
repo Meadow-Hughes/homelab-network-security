@@ -1,0 +1,9 @@
+# getent passwd | grep -vE "(nologin|false)$" | cut -d: -f1,3,7; echo; grep -E "^(sudo|docker):" /etc/group
+# Date: 2026-12-03
+
+root:0:/bin/bash
+sync:4:/bin/sync
+meadow:1000:/bin/bash
+
+sudo:x:27:meadow
+docker:x:989:meadow

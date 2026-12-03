@@ -1,0 +1,134 @@
+# nft list ruleset | head -150
+# Date: 2026-12-03
+
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+table ip filter {
+	chain INPUT {
+		type filter hook input priority filter; policy accept;
+		counter packets 2768 bytes 577125 jump CROWDSEC_CHAIN
+	}
+
+	chain DOCKER {
+		ip daddr 172.17.0.2 iifname != "docker0" oifname "docker0" tcp dport 8080 counter packets 10 bytes 600 accept
+		ip daddr 172.18.0.2 iifname != "br-3f93ff90c516" oifname "br-3f93ff90c516" tcp dport 3000 counter packets 28 bytes 1528 accept
+		iifname != "br-3f93ff90c516" oifname "br-3f93ff90c516" counter packets 0 bytes 0 drop
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 2335 bytes 3360778 jump DOCKER-CT
+		counter packets 1181 bytes 2767285 jump DOCKER-INTERNAL
+		counter packets 1181 bytes 2767285 jump DOCKER-BRIDGE
+		iifname "br-3f93ff90c516" counter packets 722 bytes 2718222 accept
+		iifname "docker0" counter packets 421 bytes 46935 accept
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "br-3f93ff90c516" counter packets 28 bytes 1528 jump DOCKER
+		oifname "docker0" counter packets 10 bytes 600 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "br-3f93ff90c516" ct state related,established counter packets 685 bytes 74628 accept
+		oifname "docker0" ct state related,established counter packets 469 bytes 518865 accept
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy drop;
+		counter packets 2335 bytes 3360778 jump DOCKER-USER
+		counter packets 2335 bytes 3360778 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+
+	chain CROWDSEC_CHAIN {
+		xt match "set"  counter packets 0 bytes 0 drop
+	}
+}
+table ip nat {
+	chain DOCKER {
+		iifname != "br-3f93ff90c516" tcp dport 3000 counter packets 28 bytes 1528 dnat to 172.18.0.2:3000
+		iifname != "docker0" tcp dport 8080 counter packets 10 bytes 600 dnat to 172.17.0.2:8080
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 38705 bytes 2321668 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 45 bytes 3300 masquerade
+		ip saddr 172.18.0.0/16 oifname != "br-3f93ff90c516" counter packets 10 bytes 600 masquerade
+	}
+}
+table ip6 nat {
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip6 daddr != ::1 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+}
+table ip6 filter {
+	chain DOCKER {
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+
+	chain INPUT {
+		type filter hook input priority filter; policy accept;
+		counter packets 18 bytes 3906 jump CROWDSEC_CHAIN
+	}
+
+	chain CROWDSEC_CHAIN {
+		xt match "set"  counter packets 0 bytes 0 drop
+	}
+}
+table ip raw {
+	chain PREROUTING {
+		type filter hook prerouting priority raw; policy accept;
+		ip daddr 172.18.0.2 iifname != "br-3f93ff90c516" counter packets 0 bytes 0 drop
+		ip daddr 172.17.0.2 iifname != "docker0" counter packets 0 bytes 0 drop
+	}
+}
