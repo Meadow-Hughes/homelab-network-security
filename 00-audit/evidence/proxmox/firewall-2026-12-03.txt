@@ -1,0 +1,7 @@
+# pve-firewall status; echo; ls /etc/pve/firewall 2>&1; echo; cat /etc/pve/firewall/cluster.fw 2>&1
+# Date: 2026-12-03
+
+Status: disabled/running
+
+
+cat: /etc/pve/firewall/cluster.fw: No such file or directory

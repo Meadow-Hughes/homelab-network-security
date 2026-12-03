@@ -1,0 +1,40 @@
+# free -h; echo; df -h; echo; lsblk
+# Date: 2026-12-03
+
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       7.8Gi       1.3Gi        58Mi       6.7Gi       7.7Gi
+Swap:          8.0Gi        36Ki       8.0Gi
+
+Filesystem            Size  Used Avail Use% Mounted on
+udev                  6.8G     0  6.8G   0% /dev
+tmpfs                 1.6G  2.7M  1.6G   1% /run
+/dev/mapper/pve-root   94G   39G   51G  43% /
+tmpfs                 7.8G   52M  7.7G   1% /dev/shm
+efivarfs              320K   65K  251K  21% /sys/firmware/efi/efivars
+tmpfs                 5.0M     0  5.0M   0% /run/lock
+tmpfs                 1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                 7.8G     0  7.8G   0% /tmp
+/dev/sda2            1022M  9.1M 1013M   1% /boot/efi
+/dev/fuse             128M   20K  128M   1% /etc/pve
+tmpfs                 1.0M     0  1.0M   0% /run/credentials/EMAIL
+tmpfs                 1.6G  4.0K  1.6G   1% /run/user/0
+
+NAME                         MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda                            8:0    0 476.9G  0 disk 
+├─sda1                         8:1    0  1007K  0 part 
+├─sda2                         8:2    0     1G  0 part /boot/efi
+└─sda3                         8:3    0   475G  0 part 
+  ├─pve-swap                 252:0    0     8G  0 lvm  [SWAP]
+  ├─pve-root                 252:1    0    96G  0 lvm  /
+  ├─pve-data_tmeta           252:2    0   3.5G  0 lvm  
+  │ └─pve-data-tpool         252:4    0 347.9G  0 lvm  
+  │   ├─pve-data             252:5    0 347.9G  1 lvm  
+  │   ├─pve-vm--100--disk--0 252:6    0     3G  0 lvm  
+  │   ├─pve-vm--101--disk--0 252:7    0    20G  0 lvm  
+  │   └─pve-vm--102--disk--0 252:8    0    32G  0 lvm  
+  └─pve-data_tdata           252:3    0 347.9G  0 lvm  
+    └─pve-data-tpool         252:4    0 347.9G  0 lvm  
+      ├─pve-data             252:5    0 347.9G  1 lvm  
+      ├─pve-vm--100--disk--0 252:6    0     3G  0 lvm  
+      ├─pve-vm--101--disk--0 252:7    0    20G  0 lvm  
+      └─pve-vm--102--disk--0 252:8    0    32G  0 lvm  

@@ -1,0 +1,32 @@
+# hostnamectl; echo; uptime; echo; cat /etc/hosts
+# Date: 2026-12-03
+
+ Static hostname: proxmox
+       Icon name: computer-desktop
+         Chassis: desktop 🖥️
+      Machine ID: 69ac5283a43247ba9c978d83d4882e3b
+         Boot ID: e9a1ce46e80c4cc188bd596350dbd947
+    Product UUID: 5a2e8c00-18d6-11eb-b7aa-aef078f01200
+Operating System: Debian GNU/Linux 13 (trixie)
+          Kernel: Linux 7.0.14-20-pve
+    Architecture: x86-64
+ Hardware Vendor: Lenovo
+  Hardware Model: ThinkCentre M920q
+ Hardware Serial: PC1NSPK9
+Firmware Version: M1UKT77A
+   Firmware Date: Wed 2024-04-10
+    Firmware Age: 2y 7month 3w 2d
+
+ 15:22:32 up 26 days, 18:03,  2 users,  load average: 0.11, 0.15, 0.17
+
+127.0.0.1 localhost.localdomain localhost
+192.168.100.2 proxmox.local proxmox
+
+# The following lines are desirable for IPv6 capable hosts
+
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+ff02::3 ip6-allhosts

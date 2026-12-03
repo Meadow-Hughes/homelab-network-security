@@ -1,0 +1,15 @@
+# pvesm status; echo; cat /etc/pve/storage.cfg
+# Date: 2026-12-03
+
+Name             Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+local             dir     active        98497780        40071512        53376720   40.68%
+local-lvm     lvmthin     active       364797952        35130042       329667909    9.63%
+
+dir: local
+	path /var/lib/vz
+	content iso,vztmpl,backup,import
+
+lvmthin: local-lvm
+	thinpool data
+	vgname pve
+	content rootdir,images

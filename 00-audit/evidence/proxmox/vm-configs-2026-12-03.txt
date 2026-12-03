@@ -1,0 +1,42 @@
+# for id in $(qm list | awk "NR>1{print \$1}"); do echo "=== VM $id"; qm config $id; echo; done
+# Date: 2026-12-03
+
+=== VM 101
+boot: order=scsi0;ide2;net0
+cores: 2
+cpu: x86-64-v2-AES
+ide2: local:iso/debian-13.7.0-amd64-netinst.iso,media=cdrom,size=756M
+memory: 3048
+meta: creation-qemu=11.0.3,ctime=1790455527
+name: docker-host
+net0: virtio=xx:xx:xx:xx:xx:xx,bridge=vmbr0,firewall=1
+numa: 0
+onboot: 1
+ostype: l26
+parent: Snapshot01Dec
+scsi0: local-lvm:vm-101-disk-0,iothread=1,size=20G
+scsihw: virtio-scsi-single
+smbios1: uuid=3359e815-3c23-4b7a-956c-c81c6d8a93a3
+sockets: 1
+vmgenid: 53ec41c2-e285-4859-a804-ade369ce8a0e
+
+=== VM 102
+boot: order=scsi0;ide2;net0
+cores: 2
+cpu: x86-64-v2-AES
+ide2: none,media=cdrom
+memory: 4096
+meta: creation-qemu=11.0.3,ctime=1791261266
+name: suricata
+net0: virtio=xx:xx:xx:xx:xx:xx,bridge=vmbr0
+numa: 0
+onboot: 1
+ostype: l26
+parent: Snapshot01Dec
+scsi0: local-lvm:vm-102-disk-0,iothread=1,size=32G
+scsihw: virtio-scsi-single
+smbios1: uuid=bdff3731-926b-41a8-ae46-b519b01c783f
+sockets: 1
+usb0: host=0bda:8153
+vmgenid: 359db712-7b06-496a-a69b-d3ac338220fb
+

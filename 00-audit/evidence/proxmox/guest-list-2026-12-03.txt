@@ -1,0 +1,9 @@
+# qm list; echo; pct list
+# Date: 2026-12-03
+
+      VMID NAME                 STATUS     MEM(MB)    BOOTDISK(GB) PID       
+       101 docker-host          running    3048              20.00 1209      
+       102 suricata             running    4096              32.00 1294      
+
+VMID       Status     Lock         Name                
+100        running                 pihole              

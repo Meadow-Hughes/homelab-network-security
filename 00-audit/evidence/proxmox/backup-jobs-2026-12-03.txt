@@ -1,0 +1,84 @@
+# cat /etc/pve/jobs.cfg 2>&1; echo; ls -lh /var/lib/vz/dump 2>&1
+# Date: 2026-12-03
+
+vzdump: backup-efe5f2be-6921
+	schedule sun 01:00
+	compress zstd
+	enabled 1
+	fleecing 0
+	mode snapshot
+	node proxmox
+	notes-template {{guestname}}
+	notification-mode notification-system
+	repeat-missed 0
+	storage local
+	vmid 100,101
+
+
+total 31G
+-rw-r--r-- 1 root root  778 Oct  4 01:00 vzdump-lxc-100-2026_10_04-01_00_03.log
+-rw-r--r-- 1 root root 284M Oct  4 01:00 vzdump-lxc-100-2026_10_04-01_00_03.tar.zst
+-rw-r--r-- 1 root root    6 Oct  4 01:00 vzdump-lxc-100-2026_10_04-01_00_03.tar.zst.notes
+-rw-r--r-- 1 root root  778 Oct 11 01:00 vzdump-lxc-100-2026_10_11-01_00_01.log
+-rw-r--r-- 1 root root 285M Oct 11 01:00 vzdump-lxc-100-2026_10_11-01_00_01.tar.zst
+-rw-r--r-- 1 root root    6 Oct 11 01:00 vzdump-lxc-100-2026_10_11-01_00_01.tar.zst.notes
+-rw-r--r-- 1 root root  778 Oct 18 01:00 vzdump-lxc-100-2026_10_18-01_00_03.log
+-rw-r--r-- 1 root root 289M Oct 18 01:00 vzdump-lxc-100-2026_10_18-01_00_03.tar.zst
+-rw-r--r-- 1 root root    6 Oct 18 01:00 vzdump-lxc-100-2026_10_18-01_00_03.tar.zst.notes
+-rw-r--r-- 1 root root  778 Oct 25 01:00 vzdump-lxc-100-2026_10_25-01_00_05.log
+-rw-r--r-- 1 root root 293M Oct 25 01:00 vzdump-lxc-100-2026_10_25-01_00_05.tar.zst
+-rw-r--r-- 1 root root    6 Oct 25 01:00 vzdump-lxc-100-2026_10_25-01_00_05.tar.zst.notes
+-rw-r--r-- 1 root root  778 Nov  1 01:00 vzdump-lxc-100-2026_11_01-01_00_04.log
+-rw-r--r-- 1 root root 297M Nov  1 01:00 vzdump-lxc-100-2026_11_01-01_00_04.tar.zst
+-rw-r--r-- 1 root root    6 Nov  1 01:00 vzdump-lxc-100-2026_11_01-01_00_04.tar.zst.notes
+-rw-r--r-- 1 root root  778 Nov  8 01:00 vzdump-lxc-100-2026_11_08-01_00_02.log
+-rw-r--r-- 1 root root 301M Nov  8 01:00 vzdump-lxc-100-2026_11_08-01_00_02.tar.zst
+-rw-r--r-- 1 root root    6 Nov  8 01:00 vzdump-lxc-100-2026_11_08-01_00_02.tar.zst.notes
+-rw-r--r-- 1 root root  778 Nov 15 01:00 vzdump-lxc-100-2026_11_15-01_00_01.log
+-rw-r--r-- 1 root root 300M Nov 15 01:00 vzdump-lxc-100-2026_11_15-01_00_01.tar.zst
+-rw-r--r-- 1 root root    6 Nov 15 01:00 vzdump-lxc-100-2026_11_15-01_00_01.tar.zst.notes
+-rw-r--r-- 1 root root  778 Nov 22 01:00 vzdump-lxc-100-2026_11_22-01_00_03.log
+-rw-r--r-- 1 root root 300M Nov 22 01:00 vzdump-lxc-100-2026_11_22-01_00_03.tar.zst
+-rw-r--r-- 1 root root    6 Nov 22 01:00 vzdump-lxc-100-2026_11_22-01_00_03.tar.zst.notes
+-rw-r--r-- 1 root root  778 Nov 29 01:00 vzdump-lxc-100-2026_11_29-01_00_02.log
+-rw-r--r-- 1 root root 300M Nov 29 01:00 vzdump-lxc-100-2026_11_29-01_00_02.tar.zst
+-rw-r--r-- 1 root root    6 Nov 29 01:00 vzdump-lxc-100-2026_11_29-01_00_02.tar.zst.notes
+-rw-r--r-- 1 root root  729 Dec  1 12:11 vzdump-lxc-100-2026_12_01-12_10_50.log
+-rw-r--r-- 1 root root 300M Dec  1 12:11 vzdump-lxc-100-2026_12_01-12_10_50.tar.zst
+-rw-r--r-- 1 root root  729 Dec  3 14:32 vzdump-lxc-100-2026_12_03-14_31_55.log
+-rw-r--r-- 1 root root 300M Dec  3 14:32 vzdump-lxc-100-2026_12_03-14_31_55.tar.zst
+-rw-r--r-- 1 root root 1.7K Oct  4 01:00 vzdump-qemu-101-2026_10_04-01_00_12.log
+-rw-r--r-- 1 root root 1.5G Oct  4 01:00 vzdump-qemu-101-2026_10_04-01_00_12.vma.zst
+-rw-r--r-- 1 root root   11 Oct  4 01:00 vzdump-qemu-101-2026_10_04-01_00_12.vma.zst.notes
+-rw-r--r-- 1 root root 1.8K Oct 11 01:00 vzdump-qemu-101-2026_10_11-01_00_12.log
+-rw-r--r-- 1 root root 1.8G Oct 11 01:00 vzdump-qemu-101-2026_10_11-01_00_12.vma.zst
+-rw-r--r-- 1 root root   11 Oct 11 01:00 vzdump-qemu-101-2026_10_11-01_00_12.vma.zst.notes
+-rw-r--r-- 1 root root 1.9K Oct 18 01:00 vzdump-qemu-101-2026_10_18-01_00_13.log
+-rw-r--r-- 1 root root 1.8G Oct 18 01:00 vzdump-qemu-101-2026_10_18-01_00_13.vma.zst
+-rw-r--r-- 1 root root   11 Oct 18 01:00 vzdump-qemu-101-2026_10_18-01_00_13.vma.zst.notes
+-rw-r--r-- 1 root root 1.9K Oct 25 01:00 vzdump-qemu-101-2026_10_25-01_00_15.log
+-rw-r--r-- 1 root root 1.8G Oct 25 01:00 vzdump-qemu-101-2026_10_25-01_00_15.vma.zst
+-rw-r--r-- 1 root root   11 Oct 25 01:00 vzdump-qemu-101-2026_10_25-01_00_15.vma.zst.notes
+-rw-r--r-- 1 root root 1.9K Nov  1 01:00 vzdump-qemu-101-2026_11_01-01_00_15.log
+-rw-r--r-- 1 root root 1.9G Nov  1 01:00 vzdump-qemu-101-2026_11_01-01_00_15.vma.zst
+-rw-r--r-- 1 root root   11 Nov  1 01:00 vzdump-qemu-101-2026_11_01-01_00_15.vma.zst.notes
+-rw-r--r-- 1 root root 2.0K Nov  8 01:00 vzdump-qemu-101-2026_11_08-01_00_12.log
+-rw-r--r-- 1 root root 1.9G Nov  8 01:00 vzdump-qemu-101-2026_11_08-01_00_12.vma.zst
+-rw-r--r-- 1 root root   11 Nov  8 01:00 vzdump-qemu-101-2026_11_08-01_00_12.vma.zst.notes
+-rw-r--r-- 1 root root 2.0K Nov 15 01:00 vzdump-qemu-101-2026_11_15-01_00_12.log
+-rw-r--r-- 1 root root 1.9G Nov 15 01:00 vzdump-qemu-101-2026_11_15-01_00_12.vma.zst
+-rw-r--r-- 1 root root   11 Nov 15 01:00 vzdump-qemu-101-2026_11_15-01_00_12.vma.zst.notes
+-rw-r--r-- 1 root root 2.0K Nov 22 01:00 vzdump-qemu-101-2026_11_22-01_00_14.log
+-rw-r--r-- 1 root root 1.9G Nov 22 01:00 vzdump-qemu-101-2026_11_22-01_00_14.vma.zst
+-rw-r--r-- 1 root root   11 Nov 22 01:00 vzdump-qemu-101-2026_11_22-01_00_14.vma.zst.notes
+-rw-r--r-- 1 root root 2.0K Nov 29 01:00 vzdump-qemu-101-2026_11_29-01_00_12.log
+-rw-r--r-- 1 root root 2.0G Nov 29 01:00 vzdump-qemu-101-2026_11_29-01_00_12.vma.zst
+-rw-r--r-- 1 root root   11 Nov 29 01:00 vzdump-qemu-101-2026_11_29-01_00_12.vma.zst.notes
+-rw-r--r-- 1 root root 1.9K Dec  1 12:11 vzdump-qemu-101-2026_12_01-12_11_00.log
+-rw-r--r-- 1 root root 2.0G Dec  1 12:11 vzdump-qemu-101-2026_12_01-12_11_00.vma.zst
+-rw-r--r-- 1 root root 1.9K Dec  3 14:32 vzdump-qemu-101-2026_12_03-14_32_06.log
+-rw-r--r-- 1 root root 2.0G Dec  3 14:32 vzdump-qemu-101-2026_12_03-14_32_06.vma.zst
+-rw-r--r-- 1 root root 2.9K Dec  1 12:12 vzdump-qemu-102-2026_12_01-12_11_25.log
+-rw-r--r-- 1 root root 3.7G Dec  1 12:12 vzdump-qemu-102-2026_12_01-12_11_25.vma.zst
+-rw-r--r-- 1 root root 2.8K Dec  3 14:33 vzdump-qemu-102-2026_12_03-14_32_32.log
+-rw-r--r-- 1 root root 3.7G Dec  3 14:33 vzdump-qemu-102-2026_12_03-14_32_32.vma.zst
