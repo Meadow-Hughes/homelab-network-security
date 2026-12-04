@@ -1,0 +1,12 @@
+hostname: pihole
+net0: name=eth0,bridge=vmbr0,firewall=1,gw=192.168.10.1,hwaddr=xx:xx:xx:xx:xx:xx,ip=192.168.10.100/24,type=veth
+onboot: 1
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if20        UP             192.168.10.100/24 fe80::be24:11ff:fe0b:f23/64 
+  [✓] FTL is listening on port 53
+     [✓] UDP (IPv4)
+     [✓] TCP (IPv4)
+     [✓] UDP (IPv6)
+     [✓] TCP (IPv6)
+
+  [✓] Pi-hole blocking is enabled

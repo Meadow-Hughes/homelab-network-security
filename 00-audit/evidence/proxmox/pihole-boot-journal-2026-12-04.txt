@@ -1,0 +1,40 @@
+Nov 06 08:20:25 pihole dhclient[98]: DHCPREQUEST for 192.168.10.100 on eth0 to 255.255.255.255 port 67
+Nov 06 08:20:25 pihole ifup[98]: DHCPREQUEST for 192.168.10.100 on eth0 to 255.255.255.255 port 67
+Nov 06 08:20:25 pihole dhclient[98]: DHCPACK of 192.168.10.100 from 192.168.10.1
+Nov 06 08:20:25 pihole ifup[98]: DHCPACK of 192.168.10.100 from 192.168.10.1
+Nov 06 08:20:25 pihole systemd-networkd[107]: eth0: Link UP
+Nov 06 08:20:25 pihole systemd-networkd[107]: eth0: Gained carrier
+Nov 06 08:20:25 pihole systemd-networkd[107]: eth0: Lost carrier
+Nov 06 08:20:25 pihole systemd-networkd[107]: eth0: Gained carrier
+Nov 06 08:20:26 pihole systemd-networkd[107]: eth0: Gained IPv6LL
+Nov 06 08:20:26 pihole dhclient[208]: Internet Systems Consortium DHCP Client 4.4.3-P1
+Nov 06 08:20:26 pihole ifup[208]: Internet Systems Consortium DHCP Client 4.4.3-P1
+Nov 06 08:20:26 pihole ifup[208]: For info, please visit https://www.isc.org/software/dhcp/
+Nov 06 08:20:26 pihole dhclient[208]: For info, please visit https://www.isc.org/software/dhcp/
+Nov 06 08:20:26 pihole dhclient[208]: Listening on Socket/eth0
+Nov 06 08:20:26 pihole ifup[208]: Listening on Socket/eth0
+Nov 06 08:20:26 pihole ifup[208]: Sending on   Socket/eth0
+Nov 06 08:20:26 pihole dhclient[208]: Sending on   Socket/eth0
+Nov 06 08:20:27 pihole ifup[208]: XMT: Solicit on eth0, interval 1060ms.
+Nov 06 08:20:27 pihole dhclient[208]: XMT: Solicit on eth0, interval 1060ms.
+Nov 06 08:20:28 pihole ifup[208]: XMT: Solicit on eth0, interval 2110ms.
+Nov 06 08:20:28 pihole dhclient[208]: XMT: Solicit on eth0, interval 2110ms.
+Nov 06 08:20:30 pihole ifup[208]: XMT: Solicit on eth0, interval 4030ms.
+Nov 06 08:20:30 pihole dhclient[208]: XMT: Solicit on eth0, interval 4030ms.
+Nov 06 08:20:34 pihole ifup[208]: XMT: Solicit on eth0, interval 7920ms.
+Nov 06 08:20:34 pihole dhclient[208]: XMT: Solicit on eth0, interval 7920ms.
+Nov 06 08:20:42 pihole ifup[208]: XMT: Solicit on eth0, interval 16240ms.
+Nov 06 08:20:42 pihole dhclient[208]: XMT: Solicit on eth0, interval 16240ms.
+Nov 06 08:20:58 pihole ifup[208]: XMT: Solicit on eth0, interval 32870ms.
+Nov 06 08:20:58 pihole dhclient[208]: XMT: Solicit on eth0, interval 32870ms.
+Nov 06 08:21:31 pihole ifup[208]: XMT: Solicit on eth0, interval 66920ms.
+Nov 06 08:21:31 pihole dhclient[208]: XMT: Solicit on eth0, interval 66920ms.
+Nov 06 08:22:38 pihole ifup[208]: XMT: Solicit on eth0, interval 123050ms.
+Nov 06 08:22:38 pihole dhclient[208]: XMT: Solicit on eth0, interval 123050ms.
+Nov 06 08:24:41 pihole ifup[208]: XMT: Solicit on eth0, interval 129130ms.
+Nov 06 08:24:41 pihole dhclient[208]: XMT: Solicit on eth0, interval 129130ms.
+Nov 06 08:25:24 pihole systemd[1]: networking.service: start operation timed out. Terminating.
+Nov 06 08:25:24 pihole ifup[70]: ifup: failed to bring up eth0
+Nov 06 08:25:24 pihole systemd[1]: networking.service: Main process exited, code=exited, status=1/FAILURE
+Nov 06 08:25:24 pihole systemd[1]: networking.service: Failed with result 'timeout'.
+Nov 06 08:25:24 pihole systemd[1]: Failed to start networking.service - Raise network interfaces.
