@@ -1,0 +1,10 @@
+# Wi-Fi client isolation test on wlan2
+# Date: 2026-12-04
+
+Test: simple web page served on Laptop-1 stating "isolation test". Opened from the iPhone (both on wlan2).
+
+Before (default-forwarding=yes): iPhone loaded the page.
+After  (default-forwarding=no):  iPhone could not load the page.
+
+Setting: /interface wireless set wlan2 default-forwarding=no
+Note: I opened the laptop's own firewall for port 8000 for the iPhone test only and then closed it.
