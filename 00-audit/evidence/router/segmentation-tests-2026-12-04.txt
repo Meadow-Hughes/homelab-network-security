@@ -1,0 +1,32 @@
+# Segmentation rule tests
+# Rules applied 2026-12-04. Stages 4 and 5 were first applied in Safe Mode and rolled back; re-applied and kept on 2026-12-06.
+
+Zones: Admin 192.168.88.0/24, Other 192.168.40.0/24, Services 192.168.10.0/24 (VLAN 10), Lab 192.168.30.0/24 (VLAN 20).
+
+## 2026-12-04, Other network (iPhone on its own SSID)
+Reported at the time, no output saved:
+- Websites still load on the iPhone.
+- http://192.168.10.100/admin fails from the iPhone.
+- https://192.168.10.253:8006 fails from the iPhone.
+- Both still open from the laptop (as Admin).
+- Pi-hole's query log shows queries from 192.168.40.x.
+Router counter checked 2026-12-06, "seg: other to private ranges": 39 packets, 2496 bytes dropped.
+
+## Interface lists after the change (2026-12-04)
+LAN    bridge
+WAN    ether1
+WAN    wlan1
+LAN    vlan10-trusted
+OTHER  wlan3
+LAB    vlan20-lab
+
+## 2026-12-06, Services and router management (re-applied)
+- docker-host ping to the laptop (192.168.88.244), 2 packets: 100% packet loss.
+  Router counter "seg: services to private ranges": 2 packets, 168 bytes.
+- docker-host to https://example.com: HTTP/2 200.
+- Pi-hole gravity update (pihole -g) completed, this means Services can still reach the internet.
+- Router counter "seg: router management from admin only": 10 packets, 600 bytes dropped.
+- Not recorded yet: laptop opens the router page; docker-host curl to the router times out; iPhone cannot open the router page.
+
+## Still to test
+- Lab VM on VLAN 20, once it exists: private ranges to fail, DNS and internet to work.
