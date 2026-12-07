@@ -1,0 +1,36 @@
+# suricata-update on the Suricata VM (run as root)
+# Date: 2026-12-08
+# First manual update. Output trimmed to the information lines.
+
+8/12/2026 -- 11:31:27 - <Info> -- Using data-directory /var/lib/suricata.
+8/12/2026 -- 11:31:27 - <Info> -- Using Suricata configuration /etc/suricata/suricata.yaml
+8/12/2026 -- 11:31:27 - <Info> -- Using /etc/suricata/rules for Suricata provided rules.
+8/12/2026 -- 11:31:27 - <Info> -- Found Suricata version 7.0.10 at /usr/bin/suricata.
+8/12/2026 -- 11:31:27 - <Info> -- Loading /etc/suricata/suricata.yaml
+8/12/2026 -- 11:31:27 - <Info> -- Disabling rules for protocol pgsql
+8/12/2026 -- 11:31:27 - <Info> -- Disabling rules for protocol modbus
+8/12/2026 -- 11:31:27 - <Info> -- Disabling rules for protocol dnp3
+8/12/2026 -- 11:31:27 - <Info> -- Disabling rules for protocol enip
+8/12/2026 -- 11:31:27 - <Info> -- No sources configured, will use Emerging Threats Open
+8/12/2026 -- 11:31:28 - <Info> -- Checking https://rules.emergingthreats.net/open/suricata-7.0.10/emerging.rules.tar.gz.md5.
+8/12/2026 -- 11:31:29 - <Info> -- Fetching https://rules.emergingthreats.net/open/suricata-7.0.10/emerging.rules.tar.gz.
+8/12/2026 -- 11:31:38 - <Info> -- Done.
+8/12/2026 -- 11:31:38 - <Info> -- Loading distribution rule file /etc/suricata/rules/ (23 package rule files, including stream-events.rules)
+8/12/2026 -- 11:31:39 - <Info> -- Ignoring file f625293e2432dbf07497d06349de6f0b/rules/emerging-deleted.rules
+8/12/2026 -- 11:31:40 - <Info> -- Loaded 69631 rules.
+8/12/2026 -- 11:31:41 - <Info> -- Disabled 15 rules.
+8/12/2026 -- 11:31:41 - <Info> -- Enabled 0 rules.
+8/12/2026 -- 11:31:41 - <Info> -- Modified 0 rules.
+8/12/2026 -- 11:31:41 - <Info> -- Dropped 0 rules.
+8/12/2026 -- 11:31:41 - <Info> -- Enabled 136 rules for flowbit dependencies.
+8/12/2026 -- 11:31:41 - <Info> -- Backing up current rules.
+8/12/2026 -- 11:31:43 - <Info> -- Writing rules to /var/lib/suricata/rules/suricata.rules: total: 69631; enabled: 53652; added: 570; removed 3; modified: 1436
+8/12/2026 -- 11:31:43 - <Info> -- Writing /var/lib/suricata/rules/classification.config
+8/12/2026 -- 11:31:44 - <Info> -- Testing with suricata -T.
+8/12/2026 -- 11:32:07 - <Info> -- Done.
+
+# Notes
+- 570 rules added, 3 removed and 1436 modified on this first run, so the rule set had not been updated for some time.
+- A rule placed in /etc/suricata/rules/local.rules was not merged (grep for its sid in suricata.rules returned 0).
+  Fixed by moving it to /var/lib/suricata/rules/local.rules and adding "- local.rules" to rule-files in suricata.yaml.
+- suricata -T: "Configuration provided was successfully loaded."
