@@ -28,7 +28,7 @@ The lab incorporates open-source monitoring and security tools, including NetAle
 | `templates/` | Reusable templates for reports and technical write-ups |
 
 ## Status
-Audit complete, remediation not started. Diagrams of the current state are in 00-audit/diagrams/
+VLAN 20 now reaches Proxmox. Lab isolation rules are in place and beginning first lab VM next.
 - [x] Core lab infrastructure operational
 - [x] Audit of router, switch, Proxmox and services
 - [ ] Network diagrams
