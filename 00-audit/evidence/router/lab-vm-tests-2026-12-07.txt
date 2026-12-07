@@ -19,3 +19,5 @@ Ping laptop             BLOCKED
 HTTP to Pi-hole admin   BLOCKED
 Dashboard               BLOCKED
 Router                  BLOCKED
+# Screenshot
+lab-vm-outbound-alpine-mirror-search-2026-12-07.png: shows console of the Lab VM during the Alpine install (2026-12-07), probing  mirrors over HTTP. Shows DNS and outbound internet working from VLAN 20.
