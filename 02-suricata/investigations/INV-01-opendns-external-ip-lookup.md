@@ -1,7 +1,7 @@
 # INV-01: External IP lookup from docker-host
 
 ## Detected
-2026-12-07, in `fast.log` on the Suricata VM. It was the most frequent alert by a large margin: 530 in the current `fast.log`.
+2026-12-07, in `fast.log` on the Suricata VM. It was the most frequent alert with 530 in the current `fast.log`.
 
 ## Summary
 Suricata alerted every five minutes on a DNS lookup for `myip.opendns.com` from docker-host (192.168.10.98) to OpenDNS (208.67.222.222). The source is NetAlertX's Internet IP check, which uses that lookup to find the network's public address. This is expected behaviour. I suppressed the alert for that host and signature and left it on for everything else, so that these benign alerts would not hide potential real alerts for threats.
@@ -50,3 +50,9 @@ Benign policy event - The signature did what it is meant to do (spotting an exte
 - This lookup cannot go through Pi-hole: Pi-hole forwards to Cloudflare, which cannot answer `myip.opendns.com`.
 - Any rule I write for DNS that does not go to Pi-hole would fire up on this lookup, so it needs an exclusion for 192.168.10.98.
 - If NetAlertX moves to another host, or its address changes, the suppression will need updating.
+- 2026-12-10: my own rule 1000003 (DNS not sent to Pi-hole) also fires on this lookup every five minutes. I suppressed it by destination for the two OpenDNS resolvers (208.67.222.222 and 208.67.220.220) in `threshold.config`. Other DNS from docker-host to outside resolvers still alerts. The trade-off is anything else that sends DNS to those two addresses is hidden too.
+
+      suppress gen_id 1, sig_id 1000003, track by_dst, ip 208.67.222.222
+      suppress gen_id 1, sig_id 1000003, track by_dst, ip 208.67.220.220
+
+(Change made 2026-12-10 on the Suricata VM; `suricata -T` passed, then reload. The old file is `threshold.config.bak-2026-12-10`.)
