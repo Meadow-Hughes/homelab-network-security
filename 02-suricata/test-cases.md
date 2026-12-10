@@ -24,3 +24,107 @@ Result: passed. Alert at 11:41:03 on 2026-12-08:
 Notes:
 - The same capture also showed Lab VM traffic earlier (Alpine mirror probes, alerts with 192.168.30.11 as source and destination).
 - `testmynids.org` could not be used as a test source, because it now serves a "domain for sale" page and no longer sends the fake `uid=0(root)` response for testing rules.
+
+## TC-02: ICMP between zones
+
+Date: 2026-12-09
+
+Purpose: check that rule 1000001 alerts on a ping that crosses between internal networks.
+
+Setup:
+- Rule sid 1000001 in `rules/local.rules`: ICMP echo request from `$HOME_NET` to `$HOME_NET`
+- Source: Lab VM `lab-test` (192.168.30.11, VLAN 20) Target: docker-host (192.168.10.98, VLAN 10)
+
+Steps:
+
+    ssh meadow@192.168.30.11 'ping -c 3 192.168.10.98'
+
+Expected: three alerts with the Lab VM as the source.
+
+Result: passed. Three alerts, 17:44:31 to 17:44:33:
+
+    [1:1000001:1] LOCAL ICMP echo request between internal networks [**] [Classification: Misc activity] [Priority: 3] {ICMP} 192.168.30.11:8 -> 192.168.10.98:0
+
+Notes:
+- The ping recieved no replies (100% packet loss). The router drops Lab to Services traffic, and Suricata still sees that request on the mirror port before the router drops it.
+- The rule also fired at 17:02:53 for the router pinging the Lab VM (192.168.30.1 to 192.168.30.11). It will alert on any internal ping, including the router's own.
+
+## TC-03: SYN scan
+
+Date: 2026-12-09
+
+Purpose: check that rule 1000002 alerts on a port scan, and does not alert on normal use.
+
+Setup:
+- Rule sid 1000002: TCP SYN, threshold `count 25, seconds 10`, tracked by source address (rev 1)
+- Scan from laptop (192.168.88.244) to the Lab VM
+
+Steps:
+
+    sudo nmap -sS -p 1-1000 192.168.30.11
+
+Expected: one alert for the scan.
+
+Result, run 1 (rev 1): passed with a problem. Alert at 18:01:29:
+
+    [1:1000002:1] LOCAL Possible TCP SYN scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.88.244:43494 -> 192.168.30.11:240
+
+Nmap finished in 0.81s: 999 closed ports with port 22/tcp open.
+
+The problem: the same rule had already alerted at 17:02:50 and 17:04:25 from the laptop to Proxmox port 8006. No scan was running at the time, and I was using the Proxmox web page. The rule counts SYN packets from one source, rather than different ports, so a browser opening many connections reaches 25 alerts in under ten seconds.
+
+Change: raised the threshold to `count 100, seconds 10` (rev 2). The old file is kept as `local.rules.bak-2026-12-09` on the Suricata VM.
+
+Result, run 2 (rev 2): passed. Same scan at 18:19. Alert at 18:19:36 as `[1:1000002:2]`, nmap finished in 1.02 s.
+
+Browsing the Proxmox web page after the change: not recorded yet.
+
+Notes:
+- A scan slower than 100 connection attempts in ten seconds will not alert. Suricata's plain threshold cannot count distinct ports.
+- On the laptop, `sudo` was locked for a while after failed password attempts I had done and nmap had to be installed. Neither of these affects the result.
+
+## TC-04: DNS that skips Pi-hole
+
+Date: 2026-12-09
+
+Purpose: check that rule 1000003 alerts on a DNS query sent to resolver other than Pi-hole.
+
+Setup:
+- Rule sid 1000003: UDP port 53 from `$HOME_NET` (except for Pi-hole, 192.168.10.100) to anywhere except Pi-hole
+
+Steps:
+
+    ssh meadow@192.168.30.11 'nslookup example.com 1.1.1.1'
+
+Expected: an alert with the Lab VM as the source.
+
+Result: passed. Alert at 17:46:52 (two packets, one A and one AAAA query both from the same port):
+
+    [1:1000003:1] LOCAL DNS query not sent to Pi-hole [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {UDP} 192.168.30.11:44503 -> 1.1.1.1:53
+
+Notes:
+- The query was answered, which means the Lab VLAN can reach outside resolvers directly - the router does not force Lab DNS through Pi-hole.
+- Rule 1000003 is quite general, so it also alerts for docker-host and for Proxmox (See INV-01, INV-02 and INV-03).
+
+## TC-05: Lab host connecting to SSH on the Services VLAN
+
+Date: 2026-12-09
+
+Purpose: check that rule 1000004 alerts when the Lab VLAN tries to reach port 22 on VLAN 10, even though the router blocks it.
+
+Setup:
+- Rule sid 1000004: TCP SYN from 192.168.30.0/24 to 192.168.10.0/24 port 22
+
+Steps:
+
+    ssh meadow@192.168.30.11 'wget -q -T 3 -O /dev/null http://192.168.10.98:22; true'
+
+Expected: an alert and a failed connection.
+
+Result: passed. `wget` timed out. Three alerts, 17:47:04 to 17:47:06, all from the same source port:
+
+    [1:1000004:1] LOCAL Lab host attempted SSH to Trusted VLAN [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.30.11:33764 -> 192.168.10.98:22
+
+Notes:
+- The three alerts are the same SYN being retransmitted after the router dropped it (about one second apart). It is actually only one connection attempt.
+- `suricata -T` prints a warning for this rule: "SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction". It is harmless, but adding `flow:to_server;` to the rule would silence it. I have not done that yet.
