@@ -24,18 +24,17 @@ The lab incorporates open-source monitoring and security tools, including NetAle
 | `02-suricata/` | Architecture notes, local rules, test cases and alert investigations |
 | `03-other-services/` | Documentation for Pi-hole, CrowdSec, NetAlertX and EveBox |
 | `04-packet-analysis/` | Sanitised Wireshark captures (lab traffic only) and analysis write-ups |
-| `05-post-mortems/` | Reports documenting failures, root-cause analysis and resolutions |
 | `templates/` | Reusable templates for reports and technical write-ups |
 
 ## Status
 VLAN 20 now reaches Proxmox. Lab isolation rules are in place and beginning first lab VM next.
 - [x] Core lab infrastructure operational
 - [x] Audit of router, switch, Proxmox and services
-- [ ] Network diagrams
-- [ ] Lab VLAN isolation and firewall rules, with verification tests
+- [x] Network diagrams
+- [x] Lab VLAN isolation and firewall rules, with verification tests
 - [ ] Local Suricata rules and test cases
 - [ ] Packet analysis write-ups
-- [ ] Post-mortems
+
 
 ## Notes
 - Passwords, keys, public IP addresses and backups are excluded from the repository. Configuration files and diagnostic output are sanitised before committing.
