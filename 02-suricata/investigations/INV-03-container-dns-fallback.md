@@ -52,10 +52,10 @@ Misconfiguration.
 - Restarted Docker, and all three containers came back (`docker ps`).
 - After the change, `resolv.conf` in `crowdsec` and `netalertx` lists only 192.168.10.100.
 - The firewall bouncer and the dashboard both pulled from the CrowdSec API after the restart (`cscli bouncers list`).
-- Ten minute capture for UDP port 53 to 8.8.8.8: nothing printed.
+- Ten minute capture for UDP port 53 to 8.8.8.8, nothing printed.
 
 ## Tuning or prevention
-- Not proven by the capture alone. Alerts for 8.8.8.8 had already stopped at 21:35 the evening before the change, for a reason I have not found yet, so the quiet in `fast.log` is not evidence the fix actually worked.
+- Not proven by the capture alone. Alerts for 8.8.8.8 had already stopped at 21:35 the evening before the change, for a reason I have not found yet, so the lack of noise in `fast.log` is not evidence the fix actually worked.
 - Still to do: reboot docker-host and check `resolv.conf` in each container again. The original fault was a boot race, so a restart of the Docker service does not fully test it.
 - Not explained: docker-host also sent a large number of reverse lookups (for 192.168.10.1, .102 and .253) and `resolver1.opendns.com` lookups to outside DNS resolvers. NetAlertX looks to be the most likely source for this, but I did not confirm it. 
 - Pi-hole is the only DNS server for the containers now. If it is down when they start, they have no DNS until it is back up.
