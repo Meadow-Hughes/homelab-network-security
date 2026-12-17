@@ -4,7 +4,7 @@
 2026-12-08, 19:42:49, in `fast.log` on the Suricata VM. It was the first alert from rule 1000003 (DNS query not sent to Pi-hole) for Proxmox (192.168.10.253). The rule was new that evening, so earlier occurrences of it were not recorded.
 
 ## Summary
-Roughly every 30 minutes, Proxmox sent out a pair of DNS queries straight to Cloudflare (1.1.1.1) instead of Pi-hole. The only name in the queries was the bare word `lan` (record types SOA and NS), and Cloudflare answered NXDOMAIN. The pattern stopped after 22:19 on 2026-12-09. I did not find out which process sends it, but the risk is low: nothing sensitive was in the queries. The cause of this is unresolved and I am giving it a low priority for now.
+Roughly every 30 minutes, Proxmox sent out a pair of DNS queries straight to Cloudflare (1.1.1.1) instead of Pi-hole. The only name in the queries was the word `lan` (record types SOA and NS), and Cloudflare answered NXDOMAIN. The pattern stopped after 22:19 on 2026-12-09. I did not find out which process sends it, but the risk is low: nothing sensitive was in the queries. The cause of this is unresolved and I am giving it a low priority for now.
 
 ## Timeline
 - 2026-11-06, 21:15: `/etc/resolv.conf` on Proxmox last written. It lists Pi-hole (192.168.10.100) first and 1.1.1.1 second. The node DNS setting in Proxmox also says the same.
