@@ -1,7 +1,7 @@
 
 # Homelab network security
 
-This repository documents the work I've done on my home network, starting with an initial audit and gradually building out VLAN segmentation, firewall rules, network monitoring and intrusion detection.
+This repository documents the work i've done on my home network, starting with an initial audit and gradually building out VLAN segmentation, firewall rules, network monitoring and intrusion detection.
 
 ## Layout
 
