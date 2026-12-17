@@ -4,11 +4,11 @@
 2026-12-07, in `fast.log` on the Suricata VM. It was the most frequent alert with 530 in the current `fast.log`.
 
 ## Summary
-Suricata alerted every five minutes on a DNS lookup for `myip.opendns.com` from docker-host (192.168.10.98) to OpenDNS (208.67.222.222). The source is NetAlertX's Internet IP check, which uses that lookup to find the network's public address. This is expected behaviour. I suppressed the alert for that host and signature and left it on for everything else, so that these benign alerts would not hide potential real alerts for threats.
+Suricata alerted every five minutes on a DNS lookup for `myip.opendns.com` from docker-host (192.168.10.98) to OpenDNS (208.67.222.222). The source is NetAlertX's Internet IP check, which uses that lookup to find the network's public address. This is expected behaviour, so I suppressed the alert for that host and signature and left it on for everything else, so that these benign alerts would not hide potential real alerts for threats.
 
 ## Timeline
 - 2026-11-06: NetAlertX stops after a power loss and stays down until 2026-12-03. The weekly `fast.log` archives for mid and late November are about 1 KB each (compressed).
-- 2026-12-03: NetAlertX restarted, and the alerts start again.
+- 2026-12-03: NetAlertX restarted and the alerts start again.
 - 2026-12-07, 17:20 to 17:40: five alerts in `fast.log`, spaced about five minutes apart.
 - 2026-12-07, evening: counted 530 alerts of this type. This week's `fast.log` was 154 KB.
 - 2026-12-08: NetAlertX settings checked, with suppression added and Suricata restarted. Checked the count again after two intervals and there was no increase.
@@ -30,7 +30,7 @@ NetAlertX setting: `netalertx-internet-ip-setting-2026-12-08.png`. Plugin `INTRN
 - Seen on the mirror port as the traffic leaves through the router.
 
 ## Classification
-Benign policy event - The signature did what it is meant to do (spotting an external IP lookup) and the lookup was expected.
+Benign policy event, the signature did what it is meant to do (spotting an external IP lookup) and the lookup was expected.
 
 ## Impact
 - No harm done. OpenDNS already sees the network's public address, because the query comes from it.
