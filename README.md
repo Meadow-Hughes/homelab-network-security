@@ -1,40 +1,39 @@
-# homelab-network-security
-Documented home lab focused on VLAN segmentation, network monitoring, intrusion detection and security analysis.
 
-# Home Lab: Network and Security
-A personal home lab built to develop practical networking, systems administration and cybersecurity skills. The lab operates isolated behind the household router, using a MikroTik hAP ac2 for network management and segmentation. Proxmox VE hosts virtual machines and Docker containers.
+# Homelab network security
 
-The lab incorporates open-source monitoring and security tools, including NetAlertX, Pi-hole, CrowdSec and Suricata. These tools are used to explore network visibility, DNS filtering, threat detection and security monitoring.
+This repository documents the work I've done on my home network, starting with an initial audit and gradually building out VLAN segmentation, firewall rules, network monitoring and intrusion detection.
 
-## The lab
-- **Router:** MikroTik hAP ac2, connected to the house router over 2.4GHz Wi-Fi in station mode. It performs NAT through wlan1, creating a second layer of NAT between the lab and household network.
-- **Switch:** TP-Link TL-SG105E (web-managed), supporting VLAN configuration and port mirroring.
-- **Server:** Lenovo ThinkCentre M920q Mini PC running Proxmox VE.
-- **Services:**
-  - Pi-hole – DNS filtering and ad blocking.
-  - Docker host running NetAlertX (network device discovery) and CrowdSec (log-based threat detection and blocking when configured).
-  - Suricata IDS – monitors mirrored switch traffic, with EveBox for alert viewing and investigation.
-- **Networks:** Seperate trusted, lab and Wi-Fi networks.
+## Layout
 
-## What's in this repo
-| Folder | Contents |
-|---|---|
-| `00-audit/` | Inventory, findings register and evidence (sanitised command output) |
-| `01-network/` | Network diagrams, addressing and VLAN notes, firewall policies, test results and sanitised configurations |
-| `02-suricata/` | Architecture notes, local rules, test cases and alert investigations |
-| `03-other-services/` | Documentation for Pi-hole, CrowdSec, NetAlertX and EveBox |
-| `04-packet-analysis/` | Sanitised Wireshark captures (lab traffic only) and analysis write-ups |
-| `templates/` | Reusable templates for reports and technical write-ups |
+- `00-audit/` — initial audit: device inventory, findings register, sanitised command output as evidence.
+- `01-network/` — diagrams, firewall policy, testing and reasoning, as well as the management-hardening changes.
+- `02-suricata/` — detection rules, test cases for each one, and individual alert investigations.
+- `03-other-services/` — Pi-hole, CrowdSec, NetAlertX notes, plus one end-to-end incident report.
+- `04-packet-analysis/` — ten protocol captures: DNS, DHCP, ARP, TCP handshake and retransmission, TLS, ICMP, HTTP, 802.1Q tagging, and a port scan. Each with the pcap, supporting screenshots and writeups.
 
-## Status
-VLAN 20 now reaches Proxmox. Lab isolation rules are in place and beginning first lab VM next.
-- [x] Core lab infrastructure operational
-- [x] Audit of router, switch, Proxmox and services
-- [x] Network diagrams
-- [x] Lab VLAN isolation and firewall rules, with verification tests
-- [ ] Local Suricata rules and test cases
-- [ ] Packet analysis write-ups
+## Architecture
 
+Five zones each segmented by VLAN and firewall policy:
+
+| Zone | Subnet | What's on it |
+|---|---|---|
+| Admin | 192.168.88.0/24 | The laptop I admin everything from |
+| Other | 192.168.40.0/24 | Guest Wi-Fi, other household devices |
+| Services | 192.168.10.0/24 | Proxmox, Pi-hole, docker-host, the Suricata VM |
+| Lab | 192.168.30.0/24 | Test VMs, including a deliberately vulnerable VM (Metasploitable 2) with an extra layer of isolation on top of the Lab zone's own rules |
+| Internet | — | No inbound access and no port forwards |
+
+Decisions and reasoning are in `01-network/firewall-policy.md` and tests in `01-network/test-results.md`. Current layout is diagrammed in `01-network/diagrams/`.
+
+## Known limitations
+
+- Suricata has two blind spots I've confirmed. The traffic between two VMs on the same VLAN never reaches the mirrored switch port, and Wi-Fi devices' internet traffic never crosses the switch at all. See `02-suricata/test-cases.md` TC-07 and `01-network/diagrams/traffic-visibility-2026-12-13.md`.
+- CrowdSec's firewall bouncer has never actually been proven to enforce a ban. When I tried to test it, OpenSSH's per-source penalty system intercepted the brute-force attempt first. Writeup in `03-other-services/incident-ssh-bruteforce-2026-12-16.md`.
+- The findings register (`00-audit/findings-register.md`) still has open items. Not everything found got fixed, as some are low priority and some are trade-offs I'm accepting for now.
+
+## Tools
+
+Proxmox, Suricata, Pi-hole, CrowdSec, NetAlertX, Docker, Wireshark, Metasploit, a Metasploitable 2 VM, a MikroTik hAP ac2, a TP-Link TL-SG105E.
 
 ## Notes
 - Passwords, keys, public IP addresses and backups are excluded from the repository. Configuration files and diagnostic output are sanitised before committing.
