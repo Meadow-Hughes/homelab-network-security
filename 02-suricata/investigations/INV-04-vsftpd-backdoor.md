@@ -1,23 +1,23 @@
 # INV-04: vsftpd 2.3.4 backdoor on Metasploitable 2 (exercise)
 
 ## Detected
-2026-12-11. Monitoring did not find this and I trigerred it on purpose. Metasploitable 2 (VM 104, 192.168.30.50) ships with an intentially planted vulnerability, which I triggered on purpose to see what my setup catches and what it misses.
+2026-12-11. Monitoring did not find this and I trigerred it on purpose. Metasploitable 2 (VM 104, 192.168.30.50) ships with intentional vulnerabilities, which I triggered on purpose to see what my setup catches and what it misses.
 
 ## Summary
-The vsftpd 2.3.4 on Metasploitable 2 contains a backdoor (CVE-2011-2523). Sending an FTP username ending in `:)` causes the server to open up a root shell on TCP port 6200, with no password needed. I triggered it from my laptop (Admin network), which the router already allows into the Lab VLAN. I gained full root access and dumped /etc/shadow. Suricata's built-in rules only caught one symptom of this: a command response containing `uid=0(root)`. It missed the FTP trigger itself, and the password file leaving the network.
+The vsftpd 2.3.4 on Metasploitable 2 contains a backdoor (CVE-2011-2523). Sending an FTP username ending in `:)` causes the server to open up a root shell on TCP port 6200, with no password needed. I triggered it from my laptop (Admin network), which the router already allows into the Lab VLAN. I gained full root access and dumped /etc/shadow. Suricata's built-in rules only caught one symptom of this: a command response containing `uid=0(root)`. It missed the FTP trigger and the password file leaving the network.
 
 ## Timeline
 - 2026-12-11, morning: I imported Metasploitable 2, isolated it (TC-06) and took a snapshot called `clean`.
 - Afternoon: I ran `nmap -sV -sC -p-` against it (`00-audit/evidence/metasploitable/nmap-full-2026-12-11.txt`). Port 21 showed`vsftpd 2.3.4` and `ftp-anon` also open.
 - I tried the Metasploit module `exploit/unix/ftp/vsftpd_234_backdoor` several times, it spawned the backdoor but never reliably gave me a working session. The module's own internal check (which also sends out `id`) consumed the backdoor's single-use connection each and every time, which is why nothing came back on a manual connection attempt sraight afterwards.
 - 21:00: a packet capture on the mirror port (`tcpdump` on the Suricata VM) showed the module's internal `id` command and the the VM's reply `uid=0(root) gid=0(root)`. It then showed the module trying and failing to fetch and run a payload from my laptop.
-- 21:13:This time, I triggered the backdoor directly over raw FTP instead of through Metasploit, and read the output myself:
+- 21:13: This time I triggered the backdoor directly over raw FTP instead of through Metasploit, and read the output myself:
 
       (printf 'USER x:)\r\n'; printf 'PASS x\r\n'; sleep 1) | nc -q1 192.168.30.50 21
       (printf 'id\n'; printf 'whoami\n'; printf 'cat /etc/shadow\n'; sleep 2) | nc -q2 192.168.30.50 6200
 
   This gave me root access and the full contents of `/etc/shadow`.
-- After:I rolled the VM back to the `clean` snapshot.
+- After: I rolled the VM back to the `clean` snapshot.
 
 ## Evidence
 FTP side, when the trigger fires:
@@ -139,5 +139,5 @@ The main finding: **for a successful, well-known exploit (CVE-2011-2523), Surica
 - Nothing flagged the FTP trigger `USER x:)`, even though it's a fixed string unique to this exploit and easy to write a signature for.
 - Nothing flagged `/etc/shadow` leaving the network, even in the same session as the alert that did fire. A rule matching `root:$1$` or similar in outbound traffic would have caught it.
 - A custom rule would be simple: alert on `USER` followed by `:)` in an FTP control stream on port 21, for example `content:"USER"; content:":)"; distance:0;`. That catches the actual attack instead of a side effect three steps later.
-- Practical lesson: the Metasploit module's own verification step uses up the single-use backdoor connection, so you can't run the module and then grab the shell yourself. Triggering it over raw FTP instead, without the module, worked every time.
+- Practical lesson: the Metasploit module's own verification step uses up the single-use backdoor connection, so you can't run the module and then access the shell yourself. Triggering it over raw FTP instead, without the module, worked every time.
 - Still untested: whether Suricata sees any of this if it comes from `lab-test` instead of the Admin network. Traffic that stays inside VLAN 20 never reaches the router or the mirrored interface, so Suricata may not see it at all. That's the planned same-VLAN blind-spot test.
