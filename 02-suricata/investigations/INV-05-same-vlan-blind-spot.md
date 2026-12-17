@@ -1,7 +1,7 @@
 # INV-05: Same-VLAN traffic is invisible to Suricata
 
 ## Detected
-2026-12-12. Not found by monitoring, deliberately caught and tested as the planned follow-up to INV-04.
+2026-12-12. Not found by monitoring, deliberately caught and tested as the planned follow up to INV-04.
 
 ## Summary
 I ran the same vsftpd 2.3.4 backdoor exploit used in INV-04 against Metasploitable 2 (192.168.30.50), but this time  from `lab-test` (192.168.30.11) instead of my laptop. Both hosts are on VLAN 20. The exploit worked identically, I got full root access confirmed by`id` and `whoami`. Suricata logged nothing at all for this traffic, and the router also saw nothing. The same exact traffic, from the Admin network instead, reliably fires a Suricata alert every time. This confirms that there is a blind spot where Suricata and the router only see traffic that actually crosses the router. Traffic between the two hosts on the same VLAN (and two VMs on the same Proxmox bridge) stays invisible and undetected.
